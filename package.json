@@ -1,0 +1,20 @@
+{
+  "name": "passkey-wallet-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone, self-contained passkey (WebAuthn) + Stellar smart-wallet module: email-code onboarding, biometric login, gasless smart-account deploy. A drop-in template extracted to be reused across projects.",
+  "scripts": {
+    "setup": "npm install && npm --prefix backend install && npm --prefix frontend install && npm --prefix backend run setup",
+    "dev": "concurrently -n backend,frontend -c blue,magenta \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend run start"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

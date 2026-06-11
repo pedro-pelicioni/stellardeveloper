@@ -1,0 +1,35 @@
+{
+  "name": "passkey-wallet-sdk-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Thin backend for the passkey + Stellar smart-wallet SDK template. Issues the SmartAccountKit config, relays fee-sponsored deploys, and runs the email-code + passkey-assertion auth flow.",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "setup": "node scripts/setup.mjs",
+    "prisma:generate": "prisma generate",
+    "prisma:push": "prisma db push --skip-generate",
+    "db:setup": "prisma db push"
+  },
+  "dependencies": {
+    "@openzeppelin/relayer-plugin-channels": "^0.17.0",
+    "@prisma/client": "^6.5.0",
+    "@stellar/stellar-sdk": "^15.1.0",
+    "buffer": "^6.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-validator": "^7.2.1",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "resend": "^4.0.1",
+    "smart-account-kit-bindings": "file:vendor/smart-account-kit-bindings-0.1.0.tgz"
+  },
+  "devDependencies": {
+    "prisma": "^6.5.0"
+  }
+}

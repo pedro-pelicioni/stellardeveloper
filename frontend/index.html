@@ -1,0 +1,22 @@
+<!doctype html>
+<!--
+  translate="no" + notranslate: Chrome's auto-translate rewrites DOM text nodes,
+  which can crash React mid-render (especially during the WebAuthn ceremony).
+  Disabling it for the app is a hard requirement for passkey reliability.
+-->
+<html lang="en" translate="no" class="dark notranslate">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="google" content="notranslate" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Passkey Wallet SDK</title>
+    <meta
+      name="description"
+      content="Standalone passkey (WebAuthn) + Stellar smart-wallet module — email onboarding, biometric login, gasless smart-account deploy."
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

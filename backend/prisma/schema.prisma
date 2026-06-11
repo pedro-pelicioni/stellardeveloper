@@ -1,0 +1,59 @@
+// Passkey Wallet SDK — minimal identity model.
+//
+// Zero-infra default: SQLite (a single dev.db file). For production, change the
+// datasource provider to "postgresql" and point DATABASE_URL at your database —
+// the models below are provider-agnostic.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// One human. Identity = email (proven by a one-time code) + a single primary
+/// passkey + the Stellar smart-account contract that passkey controls.
+model User {
+  id                  Int      @id @default(autoincrement())
+  email               String   @unique
+  emailVerified       Boolean  @default(false)
+
+  /// The deployed smart-account contract address (C...). Null until the wallet
+  /// is created during registration.
+  stellarContractId   String?
+
+  /// Base64url WebAuthn credential id of the user's primary passkey.
+  passkeyCredentialId String?  @unique
+  /// Raw 65-byte uncompressed secp256r1 public key (0x04 || X || Y). Used to
+  /// verify the login assertion server-side.
+  passkeyPublicKey    Bytes?
+  /// WebAuthn signature counter (clone-detection). Apple/most platform
+  /// authenticators keep this at 0.
+  passkeyCounter      Int      @default(0)
+  /// apple | google | windows_local | other — informational only.
+  passkeyEcosystem    String?
+
+  lastLogin           DateTime?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  refreshTokens       RefreshToken[]
+}
+
+/// Opaque, rotating refresh tokens (stored hashed). One row per issued token;
+/// rotation chains via replacedBy so a replayed (revoked) token nukes the chain.
+model RefreshToken {
+  id         Int       @id @default(autoincrement())
+  tokenHash  String    @unique
+  userId     Int
+  expiresAt  DateTime
+  createdAt  DateTime  @default(now())
+  revokedAt  DateTime?
+  replacedBy String?
+
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}

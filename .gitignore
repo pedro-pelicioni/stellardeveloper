@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# builds
+dist/
+build/
+
+# env & secrets
+.env
+.env.*
+!.env.example
+
+# database
+*.db
+*.db-journal
+backend/prisma/dev.db
+
+# logs / os
+*.log
+.DS_Store
+
+# editor / agent / OS cruft
+.claude/
+.vscode/
+.idea/
